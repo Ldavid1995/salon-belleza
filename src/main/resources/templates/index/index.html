@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragmentos :: head}"></head>
+<body>
+    <header th:replace="~{layout/fragmentos :: header}"></header>
+    <nav th:replace="~{layout/fragmentos :: navbar}"></nav>
+
+    <div class="container mt-5">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1>Bienvenidos a Nuestro Salón</h1>
+                <p class="lead">Disfruta de los mejores servicios de belleza con expertos calificados.</p>
+                <div class="alert alert-success">
+                    <strong>¡Promoción del Mes!</strong> 20% de descuento en Balayage.
+                </div>
+            </div>
+            <div class="col-md-6 text-center">
+                <div class="ratio ratio-16x9">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                            title="Video Promocional" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{layout/fragmentos :: footer}"></footer>
+</body>
+</html>

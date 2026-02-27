@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{layout/fragmentos :: header}"></header>
+        <nav th:replace="~{layout/fragmentos :: navbar}"></nav>
+
+        <section class="container mt-5">
+            <div class="row mb-4">
+                <div class="col-md-9">
+                    <h2><i class="fas fa-tags"></i> Categorías de Servicios</h2>
+                </div>
+                <div class="col-md-3 text-end">
+                    <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#agregarCategoria">
+                        <i class="fas fa-plus"></i> Nueva Categoría
+                    </button>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="card shadow">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-secondary">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nombre de Categoría</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="c, contador : ${categorias}">
+                                    <td>[[${contador.count}]]</td>
+                                    <td>[[${c.nombre}]]</td>
+                                    <td class="text-center">
+                                        <a th:href="@{/categoria/eliminar/}+${c.id}" class="btn btn-outline-danger btn-sm">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="modal fade" id="agregarCategoria" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form th:action="@{/categoria/guardar}" method="POST" class="was-validated">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Nueva Categoría</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label class="form-label">Nombre</label>
+                                <input type="text" class="form-control" name="nombre" required>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <footer th:replace="~{layout/fragmentos :: footer}"></footer>
+    </body>
+</html>

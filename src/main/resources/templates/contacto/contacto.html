@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{layout/fragmentos :: header}"></header>
+        <nav th:replace="~{layout/fragmentos :: navbar}"></nav>
+
+        <section class="container mt-5">
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="card bg-light shadow-sm mb-4">
+                        <div class="card-body">
+                            <h3><i class="fas fa-id-card"></i> Contáctanos</h3>
+                            <p>Estamos aquí para escucharte. Tu opinión nos ayuda a mejorar nuestro servicio.</p>
+                            <hr>
+                            <p><strong><i class="fas fa-location-dot"></i> Dirección:</strong> Calle Belleza #123, San José.</p>
+                            <p><strong><i class="fas fa-phone"></i> Teléfono:</strong> +506 2222-0000</p>
+                            <p><strong><i class="fas fa-envelope"></i> Email:</strong> info@salonbelleza.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-7">
+                    <div class="card shadow">
+                        <div class="card-header bg-dark text-white">
+                            <h4 class="mb-0">Quejas y Sugerencias</h4>
+                        </div>
+                        <div class="card-body">
+                            <form>
+                                <div class="row mb-3">
+                                    <div class="col">
+                                        <label class="form-label">Nombre Completo</label>
+                                        <input type="text" class="form-control" placeholder="Ej: Ana Pérez" required>
+                                    </div>
+                                    <div class="col">
+                                        <label class="form-label">Correo Electrónico</label>
+                                        <input type="email" class="form-control" placeholder="nombre@ejemplo.com" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Asunto</label>
+                                    <select class="form-select">
+                                        <option value="sugerencia">Sugerencia</option>
+                                        <option value="queja">Queja</option>
+                                        <option value="felicitacion">Felicitación</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Mensaje</label>
+                                    <textarea class="form-control" rows="4" placeholder="Escribe aquí tus comentarios..."></textarea>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="button" class="btn btn-primary" onclick="alert('¡Gracias! Su mensaje ha sido enviado (Simulación)')">
+                                        Enviar Mensaje <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer th:replace="~{layout/fragmentos :: footer}"></footer>
+    </body>
+</html>
