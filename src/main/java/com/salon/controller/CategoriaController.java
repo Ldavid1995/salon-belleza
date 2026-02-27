@@ -21,7 +21,8 @@ public class CategoriaController {
         var categorias = categoriaService.getCategorias();
         model.addAttribute("categorias", categorias);
         model.addAttribute("totalCategorias", categorias.size());
-        return "/categoria/listado";
+        // CAMBIA ESTO: de "/categoria/listado" a "categoria/listado"
+        return "categoria/listado"; 
     }
 
     @PostMapping("/guardar")

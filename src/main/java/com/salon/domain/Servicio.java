@@ -9,14 +9,16 @@ import java.io.Serializable;
 @Table(name="servicio")
 public class Servicio implements Serializable {
     private static final long serialVersionUID = 1L;
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    
+@Id
+@GeneratedValue(strategy = GenerationType.IDENTITY)
+@Column(name = "id_servicio") // <--- Asegúrate de que este nombre sea IGUAL al de tu tabla en MySQL
+private Long id;
+    
     private String nombre;
-    private Double precio; // Usamos Double para el DECIMAL(8,2) de tu script
+    private double precio;
 
     @ManyToOne
-    @JoinColumn(name="categoria_id") // Nombre exacto de la llave foránea en tu SQL
+    @JoinColumn(name="id_categoria") // Coincide con la FK del script
     private Categoria categoria;
 }

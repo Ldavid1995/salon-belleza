@@ -14,7 +14,7 @@
                         </div>
                         <div class="card-body">
                             <form th:action="@{/servicio/guardar}" th:object="${servicio}" method="POST" class="was-validated">
-                                <input type="hidden" name="id" th:field="*{id}"/>
+                                <input type="hidden" th:field="*{idServicio}"/>
                                 
                                 <div class="mb-3">
                                     <label for="nombre" class="form-label">Nombre del Servicio</label>
@@ -28,7 +28,7 @@
                                 
                                 <div class="mb-3">
                                     <label for="categoria" class="form-label">Categoría</label>
-                                    <select class="form-select" th:field="*{categoria.id}" required="true">
+                                    <select class="form-select" th:field="*{categoria.idCategoria}">
                                         <option th:each="c : ${categorias}" 
                                                 th:value="${c.id}" 
                                                 th:text="${c.nombre}"></option>

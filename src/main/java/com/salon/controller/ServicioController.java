@@ -23,35 +23,35 @@ public class ServicioController {
     @GetMapping("/listado")
     public String listado(Model model) {
         var servicios = servicioService.getServicios();
-        var categorias = categoriaService.getCategorias();
-        
         model.addAttribute("servicios", servicios);
+
+        // ESTA LÍNEA ES VITAL para que el modal funcione:
+        model.addAttribute("servicio", new Servicio()); 
+
+        var categorias = categoriaService.getCategorias();
         model.addAttribute("categorias", categorias);
-        model.addAttribute("totalServicios", servicios.size());
-        
+
         return "/servicio/listado";
     }
 
-    // --- AQUÍ COLOCAMOS LOS NUEVOS MÉTODOS ---
-
     @PostMapping("/guardar")
     public String guardar(Servicio servicio) {
-        servicioService.save(servicio);
+        servicioService.save(servicio); // Guarda o actualiza según el ID
         return "redirect:/servicio/listado";
     }
 
-    @GetMapping("/eliminar/{id}")
+    @GetMapping("/eliminar/{idServicio}")
     public String eliminar(Servicio servicio) {
-        servicioService.delete(servicio);
+        servicioService.delete(servicio); // Elimina por el ID adaptado
         return "redirect:/servicio/listado";
     }
 
-    @GetMapping("/modificar/{id}")
+    @GetMapping("/modificar/{idServicio}")
     public String modificar(Servicio servicio, Model model) {
         servicio = servicioService.getServicio(servicio);
         var categorias = categoriaService.getCategorias();
-        model.addAttribute("servicio", servicio);
+        model.addAttribute("servicio", servicio); // Pasa el servicio con los datos de la DB
         model.addAttribute("categorias", categorias);
-        return "/servicio/modifica"; 
+        return "/servicio/modifica";
     }
 }

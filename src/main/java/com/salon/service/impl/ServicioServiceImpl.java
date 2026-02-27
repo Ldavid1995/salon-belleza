@@ -10,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ServicioServiceImpl implements ServicioService {
-
     @Autowired
     private ServicioRepository servicioRepository;
 
@@ -23,6 +22,7 @@ public class ServicioServiceImpl implements ServicioService {
     @Override
     @Transactional(readOnly = true)
     public Servicio getServicio(Servicio servicio) {
+        // Usa .getId() porque así se llama tu variable en la clase Servicio
         return servicioRepository.findById(servicio.getId()).orElse(null);
     }
 

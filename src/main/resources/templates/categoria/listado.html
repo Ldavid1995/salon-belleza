@@ -33,8 +33,11 @@
                                     <td>[[${contador.count}]]</td>
                                     <td>[[${c.nombre}]]</td>
                                     <td class="text-center">
-                                        <a th:href="@{/categoria/eliminar/}+${c.id}" class="btn btn-outline-danger btn-sm">
-                                            <i class="fas fa-trash"></i>
+                                        <a th:href="@{/categoria/eliminar/}+${c.idCategoria}" class="btn btn-danger btn-sm">
+                                            <i class="fas fa-trash"></i> Eliminar
+                                        </a>
+                                        <a th:href="@{/categoria/modificar/}+${c.idCategoria}" class="btn btn-success btn-sm">
+                                            <i class="fas fa-pencil-alt"></i> Editar
                                         </a>
                                     </td>
                                 </tr>

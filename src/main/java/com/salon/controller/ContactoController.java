@@ -8,6 +8,6 @@ public class ContactoController {
 
     @GetMapping("/contacto")
     public String contacto() {
-        return "contacto"; // Busca templates/contacto.html
+        return "contacto/contacto"; // Busca templates/contacto.html
     }
 }

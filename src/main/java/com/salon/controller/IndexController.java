@@ -17,6 +17,6 @@ public class IndexController {
         // Obtenemos los servicios para mostrar alguno en la promoción si quisiéramos
         var servicios = servicioService.getServicios();
         model.addAttribute("servicios", servicios);
-        return "index";
+        return "index/index";
     }
 }

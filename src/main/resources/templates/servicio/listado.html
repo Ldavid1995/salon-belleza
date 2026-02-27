@@ -35,15 +35,19 @@
                                 <td>[[${servicio.nombre}]]</td>
                                 <td>₡[[${servicio.precio}]]</td>
                                 <td>[[${servicio.categoria.nombre}]]</td>
-                                <td>
-                                    <a th:href="@{/servicio/eliminar/}+${servicio.id}" class="btn btn-danger btn-sm">
-                                        <i class="fas fa-trash"></i> Eliminar
+
+                                <td class="text-center">
+                                    <a th:href="@{/servicio/eliminar/}+${servicio.id}" 
+                                       class="btn btn-danger btn-sm" title="Eliminar">
+                                        <i class="fas fa-trash"></i> <span class="d-none d-lg-inline">Eliminar</span>
                                     </a>
-                                    <a th:href="@{/servicio/modificar/}+${servicio.id}" class="btn btn-success btn-sm">
-                                        <i class="fas fa-pencil"></i> Editar
+
+                                    <a th:href="@{/servicio/modificar/}+${servicio.id}" 
+                                       class="btn btn-success btn-sm" title="Editar">
+                                        <i class="fas fa-pencil-alt"></i> <span class="d-none d-lg-inline">Editar</span>
                                     </a>
                                 </td>
-                            </tr>
+                                </tr>
                         </tbody>
                     </table>
                     
@@ -73,9 +77,9 @@
                         </div>
                         <div class="mb-3">
                             <label for="categoria" class="form-label">Categoría</label>
-                            <select class="form-select" name="categoria.id" required="true">
+                            <select class="form-select" name="categoria.idCategoria" required="true">
                                 <option th:each="c : ${categorias}" 
-                                        th:value="${c.id}" 
+                                        th:value="${c.idCategoria}" 
                                         th:text="${c.nombre}"></option>
                             </select>
                         </div>
